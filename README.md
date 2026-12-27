@@ -34,14 +34,6 @@ The generated static site is written to `dist/`.
 
 The `site` setting in `astro.config.mjs` is already configured for the existing GitHub Pages address.
 
-## Content migration status
-
-This starter includes the profile details and five homepage publications visible on the current public homepage. It also provides the page structure for Research, Teaching, Publications, Professional Activities, and CV.
-
-**The full migration is not yet complete.** The remaining Jekyll page content, images, downloadable files, blog posts, and CV must be copied from the original repository. Do not delete the original Jekyll files until those assets and pages have been checked.
-
-See `MIGRATION.md` for the migration checklist.
-
 ## Where to edit content
 
 - `src/data/site.ts` — name, role, university, contact information, research interests, external profiles
@@ -49,7 +41,3 @@ See `MIGRATION.md` for the migration checklist.
 - `src/pages/` — page content
 - `public/` — static assets such as profile photo and CV PDF
 - `src/styles/global.css` — site-wide styles
-
-## Existing URL compatibility
-
-The project retains legacy routes for `/Activities/` and `/ondegrees/`, in addition to clearer modern routes. The old Jekyll source should be reviewed before finalizing redirects or retiring any paths.
