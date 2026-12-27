@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { publications } from "../../data/publications";
+---
+<BaseLayout title="Publications">
+  <header class="page-intro">
+    <p class="eyebrow">Research output</p>
+    <h1>Publications</h1>
+    <p>Selected publications are listed below.</p>
+  </header>
+  <div class="publication-list full-list">
+    {publications.map((pub) => (
+      <article class="publication-item">
+        <p class="pub-year">{pub.year}</p>
+        <div><h2>{pub.title}</h2><p>{pub.authors}</p><p class="pub-venue">{pub.venue}</p>
+        {pub.link && (
+        <p>
+        <a href={pub.link} target="_blank" rel="noopener noreferrer">
+        [PDF]
+        </a>
+        </p>
+        )} 
+        </div>
+      </article>
+    ))}
+  </div>
+  <p class="migration-note"><strong>Note: </strong> A fuller list of publications to be added.</p>
+</BaseLayout>

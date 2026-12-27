@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { site } from "../../data/site";
+---
+<BaseLayout title="Research">
+  <header class="page-intro">
+    <p class="eyebrow">Scholarship</p>
+    <h1>Research</h1>
+    <p>My research interests span cybersecurity, digital forensics, AI in cybersecurity and digital forensics, and mobile application security.</p>
+  </header>
+  <div class="content-prose">
+    <h2>Research areas</h2>
+    <div class="research-grid">
+      {site.researchAreas.map((area) => <article class="research-card"><h3>{area.title}</h3><p>{area.description}</p></article>)}
+    </div>
+    <h2>Research projects</h2>
+    <p class="migration-note"><strong>Note: </strong> The project descriptions and related artifacts to be added.</p>
+  </div>
+</BaseLayout>

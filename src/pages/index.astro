@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+import { publications } from "../data/publications";
+---
+<BaseLayout title="Home" description="Academic homepage of Sankardas Roy, Associate Professor of Computer Science at Bowling Green State University.">
+  <section class="hero">
+    <div class="portrait-wrap">
+      <img class="portrait" src={site.photo} alt={`Portrait of ${site.name}`} onerror="this.style.display='none'" />
+      <div class="portrait-fallback" aria-hidden="true">SR</div>
+    </div>
+    <div class="hero-copy">
+      <p class="eyebrow">Faculty · Computer Science</p>
+      <h1>{site.name}</h1>
+      <p class="hero-title">{site.title}</p>
+      <p class="institution">{site.department}<br />{site.institution}</p>
+      <p class="bio">{site.shortBio}</p>
+      <div class="contact-line">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <span>{site.office}, {site.location}</span>
+      </div>
+      <div class="profile-links">
+        {site.profiles.googleScholar && <a href={site.profiles.googleScholar}>Google Scholar</a>}
+        {site.profiles.dblp && <a href={site.profiles.dblp}>DBLP</a>}
+        {site.profiles.orcid && <a href={site.profiles.orcid}>ORCID</a>}
+        {site.profiles.linkedin && <a href={site.profiles.linkedin}>LinkedIn</a>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-heading">
+      <div><p class="eyebrow">Areas of interest</p><h2>Research</h2></div>
+      <a class="text-link" href="/research/">Explore research →</a>
+    </div>
+    <div class="research-grid">
+      {site.researchAreas.map((area) => (
+        <article class="research-card">
+          <h3>{area.title}</h3>
+          <p>{area.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-heading">
+      <div><p class="eyebrow">Selected work</p><h2>Publications</h2></div>
+      <a class="text-link" href="/publications/">All publications →</a>
+    </div>
+    <div class="publication-list">
+      {publications.slice(0, 3).map((pub) => (
+        <article class="publication-item">
+          <p class="pub-year">{pub.year}</p>
+          <div><h3>{pub.title}</h3><p>{pub.authors}</p><p class="pub-venue">{pub.venue}</p></div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="quick-links">
+    <a href="/teaching/"><span>Teaching</span><small>Courses and educational activities</small></a>
+    <a href="/professional-activities/"><span>Professional Activities</span><small>Service, talks, and academic engagement</small></a>
+    <a href="/cv/"><span>Curriculum Vitae</span><small>View or download my CV</small></a>
+  </section>
+</BaseLayout>

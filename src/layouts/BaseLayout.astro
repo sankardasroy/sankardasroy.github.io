@@ -1,0 +1,52 @@
+---
+import { site } from "../data/site";
+import "../styles/global.css";
+
+const { title = site.name, description = "Academic homepage of Sankardas Roy." } = Astro.props;
+const path = Astro.url.pathname;
+const nav = [
+  { label: "Home", href: "/" },
+  { label: "Research", href: "/research/" },
+  { label: "Publications", href: "/publications/" },
+  { label: "Teaching", href: "/teaching/" },
+  { label: "Professional Activities", href: "/professional-activities/" },
+  { label: "CV", href: "/cv/" }
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#102b4e" />
+    <title>{title} | {site.institution}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label={`${site.name} home`}>
+          <span class="brand-name">{site.name}</span>
+          <span class="brand-role">{site.title} · Computer Science</span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          {nav.map((item) => (
+            <a href={item.href} class:list={{ active: path === item.href || (item.href !== "/" && path.startsWith(item.href)) }}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="page-shell">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>© {new Date().getFullYear()} {site.name}</span>
+        <span>{site.department}, {site.institution}</span>
+      </div>
+    </footer>
+  </body>
+</html>
