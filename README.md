@@ -36,7 +36,7 @@ The `site` setting in `astro.config.mjs` is already configured for the existing 
 
 ## Where to edit content
 
-- `src/data/site.ts` — name, role, university, contact information, research interests, external profiles
+- `src/data/site.ts` — name, role, university, contact info, research interests, external profiles
 - `src/data/publications.ts` — publication records
 - `src/pages/` — page content
 - `public/` — static assets such as profile photo and CV PDF
